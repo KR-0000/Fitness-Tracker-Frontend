@@ -1,13 +1,157 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* google fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=VT323&display=swap');
+
+/* layout colors */
+:root {
+    --primary: #ff6b6b;        /* coral accent */
+    --secondary: #4ecdc4;      /* teal accent */
+    --background: #121212;     /* dark background */
+    --card-bg: #1e1e1e;        /* dark card background */
+    --error: #e63946;           /* strong red */
+    --text-primary: #e0e0e0;   /* light gray text */
+    --text-secondary: #a0a0a0; /* secondary gray text */
+    --input-bg: #2a2a2a;       /* input background */
+    --input-border: #444;      /* input border */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* body */
+body {
+    background: var(--background);
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-primary);
+}
+
+/* header */
+header {
+    background: #1c1c1c;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+header .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+header a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+header a:hover {
+    color: var(--primary);
+}
+
+/* pages layout */
+.pages {
+    max-width: 1400px;
+    padding: 40px 20px;
+    margin: 0 auto;
+}
+
+/* homepage */
+.home {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    gap: 60px;
+}
+
+/* workout cards */
+.workout-details {
+    background: var(--card-bg);
+    border-radius: 10px;
+    margin: 20px auto;
+    padding: 25px 30px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.workout-details:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.9);
+}
+.workout-details h4 {
+    margin: 0 0 12px 0;
+    font-size: 1.4em;
+    color: var(--primary);
+}
+.workout-details p {
+    margin: 0;
+    font-size: 1em;
+    color: var(--text-secondary);
+}
+.workout-details span {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    background: var(--secondary);
+    color: #fff;
+    padding: 8px;
+    border-radius: 50%;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+.workout-details span:hover {
+    background: var(--primary);
+}
+
+/* forms */
+label {
+    font-weight: 500;
+    margin-top: 10px;
+}
+input {
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    box-sizing: border-box;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    transition: border 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+input::placeholder {
+    color: var(--text-secondary);
+}
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 5px rgba(255,107,107,0.4);
+    outline: none;
+}
+form button {
+    background: var(--primary);
+    border: 0;
+    color: #fff;
+    padding: 12px 18px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+form button:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+/* errors */
+div.error {
+    padding: 12px;
+    background: #3a1a1a;
+    border: 1px solid var(--error);
+    color: var(--error);
+    border-radius: 6px;
+    margin: 20px 0;
+}
+input.error {
+    border: 1px solid var(--error);
 }
